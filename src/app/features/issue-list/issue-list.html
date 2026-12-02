@@ -1,0 +1,47 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="fw-bold mb-0">📋 Book Issue List</h3>
+    <small class="text-muted">All issued books</small>
+  </div>
+  <a routerLink="/issue-form" class="btn btn-gradient px-4">➕ Add</a>
+</div>
+
+<div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead style="background: linear-gradient(90deg, #1e1b4b, #4f46e5); color: #fff;">
+        <tr>
+          <th class="py-3 ps-4">#</th>
+          <th>Student Name</th>
+          <th>Student ID</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Issue Date</th>
+          <th>Return Date</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (i of issues(); track i.id; let n = $index) {
+          <tr>
+            <td class="ps-4">{{ n + 1 }}</td>
+            <td class="fw-semibold">{{ i.studentName }}</td>
+            <td>{{ i.studentId }}</td>
+            <td>{{ i.bookName }}</td>
+            <td>{{ i.authorName }}</td>
+            <td>{{ i.issueDate | date: 'dd-MM-yyyy' }}</td>
+            <td>{{ i.returnDate | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-warning rounded-pill px-3 me-1" (click)="edit(i.id)">✏️ Edit</button>
+              <button class="btn btn-sm btn-danger rounded-pill px-3" (click)="delete(i.id)">🗑️ Delete</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="text-center text-muted py-5">No records yet. Click Add to issue a book.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<h3 class="text-center fw-bold mb-1">{{ isRegisterMode() ? 'Create Account' : 'Welcome Back' }}</h3>
+<p class="text-center text-muted mb-4">
+  {{ isRegisterMode() ? 'Register to get started' : 'Login to continue' }}
+</p>
+
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">👤 Username</label>
+    <input type="text" class="form-control fancy-input" placeholder="Enter username"
+           formControlName="name" [class.is-invalid]="submitted && f['name'].errors" />
+    <div class="invalid-feedback ps-3">Username is required</div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-semibold">🔒 Password</label>
+    <input type="password" class="form-control fancy-input" placeholder="Enter password"
+           formControlName="password" [class.is-invalid]="submitted && f['password'].errors" />
+    <div class="invalid-feedback ps-3">Password is required (minimum 4 characters)</div>
+  </div>
+
+  @if (!isRegisterMode()) {
+    <div class="form-check mb-3 ps-5">
+      <input type="checkbox" class="form-check-input" id="rm" formControlName="rememberMe" />
+      <label class="form-check-label" for="rm">Remember my username</label>
+    </div>
+  }
+
+  <button type="submit" class="btn btn-gradient w-100 mt-2">
+    {{ isRegisterMode() ? 'Register' : 'Login' }}
+  </button>
+</form>
+
+<p class="text-center mt-4 mb-0">
+  @if (!isRegisterMode()) {
+    New user? <a href="javascript:void(0)" (click)="toggleMode()">Register</a>
+  } @else {
+    Already registered? <a href="javascript:void(0)" (click)="toggleMode()">Login</a>
+  }
+</p>

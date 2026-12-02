@@ -1,0 +1,79 @@
+<div class="row justify-content-center">
+  <div class="col-lg-7 col-md-9">
+
+    <div class="card border-0 shadow-lg" style="border-radius: 24px; overflow: hidden;">
+
+      <div class="text-white text-center py-4"
+           style="background: linear-gradient(135deg, #4f46e5, #7c3aed);">
+        <div style="font-size: 44px;">📖</div>
+        <h3 class="fw-bold mb-0">Library Book Issue Form</h3>
+        <small style="opacity: .85;">Enter student and book details</small>
+      </div>
+
+      <div class="card-body p-4 p-md-5">
+        <form [formGroup]="issueForm" (ngSubmit)="onSubmit()">
+
+          <h5 class="fw-bold text-primary mb-3">🎓 Student Details</h5>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Student Name</label>
+            <input type="text" class="form-control fancy-input" placeholder="Enter student name"
+                   formControlName="studentName"
+                   [class.is-invalid]="submitted && f['studentName'].errors" />
+            <div class="invalid-feedback ps-3">Student name is required</div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Student ID</label>
+            <input type="text" class="form-control fancy-input" placeholder="Enter student ID"
+                   formControlName="studentId"
+                   [class.is-invalid]="submitted && f['studentId'].errors" />
+            <div class="invalid-feedback ps-3">Student ID is required</div>
+          </div>
+
+          <hr class="my-4" />
+
+          <h5 class="fw-bold text-primary mb-3">📚 Book Details</h5>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Book Name</label>
+            <input type="text" class="form-control fancy-input" placeholder="Enter book name"
+                   formControlName="bookName"
+                   [class.is-invalid]="submitted && f['bookName'].errors" />
+            <div class="invalid-feedback ps-3">Book name is required</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Author Name</label>
+            <input type="text" class="form-control fancy-input" placeholder="Enter author name"
+                   formControlName="authorName"
+                   [class.is-invalid]="submitted && f['authorName'].errors" />
+            <div class="invalid-feedback ps-3">Author name is required</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label fw-semibold">📅 Issue Date</label>
+              <input type="date" class="form-control fancy-input"
+                     formControlName="issueDate"
+                     [class.is-invalid]="submitted && f['issueDate'].errors" />
+              <div class="invalid-feedback ps-3">Select issue date</div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+              <label class="form-label fw-semibold">📅 Return Date</label>
+              <input type="date" class="form-control fancy-input"
+                     formControlName="returnDate"
+                     [class.is-invalid]="submitted && f['returnDate'].errors" />
+              <div class="invalid-feedback ps-3">Select return date</div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gradient w-100 fs-5">Submit</button>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>

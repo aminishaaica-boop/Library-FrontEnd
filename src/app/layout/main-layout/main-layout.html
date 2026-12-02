@@ -1,0 +1,40 @@
+<div class="d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-md navbar-dark px-3 shadow"
+       style="background: linear-gradient(90deg, #1e1b4b, #4f46e5);">
+
+    <a class="navbar-brand d-flex align-items-center fw-bold" routerLink="/issues">
+      <span class="me-2" style="font-size: 28px;">📚</span> LibraryHub
+    </a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto ms-md-4">
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/issues" routerLinkActive="active fw-bold"
+             [routerLinkActiveOptions]="{ exact: true }">📋 Issue List</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link px-3" routerLink="/issue-form" routerLinkActive="active fw-bold"
+             [routerLinkActiveOptions]="{ exact: true }">➕ Issue Book</a>
+        </li>
+      </ul>
+
+      <span class="text-white me-3">👤 {{ userName }}</span>
+      <button class="btn btn-light btn-sm rounded-pill px-3" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container py-4 flex-grow-1">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="text-center text-muted py-3 small">
+    © {{ currentYear }} LibraryHub
+  </footer>
+
+</div>
